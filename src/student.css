@@ -1,0 +1,183 @@
+/* ═══════════════════════════════════════════════════════════════════
+   student.css — signed-in area (student + warden)
+   Same warm background as the landing page; components stay neutral.
+   Colour is kept for the background, the primary button, the active
+   nav item and status badges only. Everything runs on style.css tokens,
+   so light and dark both work.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Shell: transparent so the page background shows through ─────── */
+.app-shell { position: relative; overflow: hidden; isolation: isolate; background: transparent; }
+.app-shell > .app-header, .app-shell > .app-content { position: relative; z-index: 1; }
+.page-loading { background: transparent; }
+
+/* ── Layout: the content now starts BELOW the floating navbar ───── */
+.app-header { top: 12px; margin: 12px var(--space-4) 0; background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.app-content { max-width: 1200px; padding: var(--space-8) var(--space-4) var(--space-12); }
+@media (min-width: 640px)  { .app-content { padding: var(--space-8) var(--space-6) var(--space-12); } }
+@media (min-width: 1024px) { .app-content { padding: var(--space-9) var(--space-8) var(--space-14); } }
+/* page wrappers used to add their own big side/top padding on top of this one */
+.app-content .management-shell, .app-content .warden-shell, .app-content .warden-detail-shell,
+.app-content .complaint-shell, .app-content .form-shell, .app-content .details-shell {
+  max-width: none; padding: 0 0 var(--space-4);
+}
+.app-content .details-shell, .app-content .form-shell, .app-content .complaint-shell { max-width: 1160px; margin-inline: auto; }
+
+/* ── Floating navbar (same family as the public one) ─────────────── */
+.app-nav {
+  height: 60px; max-width: 1180px; padding: 0 var(--space-3) 0 var(--space-5);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid var(--border); border-radius: var(--radius-full); box-shadow: var(--shadow-md);
+}
+@media (min-width: 640px) { .app-nav { padding: 0 var(--space-3) 0 var(--space-5); } }
+.app-nav .brand { gap: 10px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; color: var(--text-secondary); }
+.app-nav .brand-mark, .pub-nav .brand-mark { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent-light); display: inline-flex; align-items: center; justify-content: center; }
+.app-nav .brand-mark span { display: none; }
+.app-nav .brand-mark::after { content: 'H'; font-family: var(--font-serif); font-weight: 800; font-size: 19px; line-height: 1; color: var(--accent); }
+.pub-nav .brand-mark::after { font-weight: 800; font-size: 19px; }
+.nav-link { border-radius: var(--radius-full); padding: 8px 14px; }
+.app-mobile-menu { top: calc(100% + 10px); border: 1px solid var(--border); border-radius: var(--radius-xl); }
+.nav-signout { border-radius: 50%; }
+[data-theme="dark"] .nav-signout:hover { background: var(--danger-light); border-color: var(--danger); color: var(--danger); }
+
+/* ── Page headings: one style for every student + warden page ────── */
+.dash-hero, .management-heading, .details-heading, .review-heading {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);
+  padding: 0 0 var(--space-6); margin: 0; border-bottom: 0;
+}
+.review-heading, .details-heading { align-items: flex-end; }
+.dash-hero > div:first-child, .dash-hero-text, .management-heading > div:first-child, .details-heading-content, .review-heading > div:first-child { flex: 1 1 320px; min-width: 0; }
+.dash-hero h1, .dash-title, .management-heading h1, .details-heading h1, .review-heading h1, .form-intro h1 {
+  font-family: var(--font-serif); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1;
+  font-size: clamp(2rem, 4.4vw, 3rem); color: var(--text-primary); margin: 0 0 var(--space-2); font-variant-numeric: lining-nums;
+  overflow-wrap: anywhere;
+}
+.dash-hero h1 em, .dash-title em, .management-heading h1 em, .details-heading h1 em, .review-heading h1 em, .form-intro h1 em { color: var(--accent); font-weight: 600; }
+.dash-hero > div > p:not(.dash-eyebrow), .dash-subtitle, .management-heading > div > p:not(.dash-eyebrow), .review-heading p, .details-meta {
+  color: var(--text-secondary); font-size: var(--text-base); max-width: 40rem; margin: 0; line-height: 1.6;
+}
+.dash-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); margin-bottom: var(--space-3); }
+.breadcrumb { margin-bottom: var(--space-3); }
+.back-link { margin-bottom: var(--space-3); }
+
+/* small neutral info pills under the heading */
+.dash-chips { flex: 1 0 100%; margin: var(--space-1) 0 0; order: 3; }
+.app-shell .lp-chip { padding: 6px 14px; font-size: var(--text-sm); font-weight: 600; color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-xs); }
+
+/* ── Cards: softly translucent, one calm shadow ──────────────────── */
+.dash-card, .dashboard-card, .directory-card, .detail-card, .comment-card, .form-card, .warden-profile, .profile-card, .composer-card, .preview-card, .help-card {
+  background: color-mix(in srgb, var(--surface) 94%, transparent); border: 1px solid var(--border);
+  border-radius: var(--radius-2xl) !important; box-shadow: var(--shadow-sm);
+}
+.dash-card:hover, .dashboard-card:hover, .directory-card:hover, .detail-card:hover, .warden-profile:hover, .profile-card:hover, .help-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); transform: none; }
+.dash-card-head { border-bottom: 1px solid var(--border-subtle); }
+.dash-card-title, .card-heading h2 { font-family: var(--font-serif); font-weight: 700; font-variant-numeric: lining-nums; }
+.dash-card-title { font-size: var(--text-xl); }
+.dash-card-footer-link { background: transparent; border-top: 1px solid var(--border-subtle); }
+
+/* ── Stat tiles: neutral (the accent only marks "needs attention") ─ */
+.dash-stat, .warden-stat, .kpi-card, .directory-kpis > div { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-xs); }
+.dash-stat:hover, .warden-stat:hover, .kpi-card:hover, .directory-kpis > div:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); transform: none; }
+.dash-stat--accent { background: var(--accent-light); border-color: var(--accent); }
+.dash-stat-value, .kpi-value { font-family: var(--font-sans); }
+.dash-stat { box-shadow: var(--shadow-xs); }
+
+/* KPI rows that had no styles (maintenance, announcements) */
+.directory-kpis { gap: var(--space-3); margin-bottom: var(--space-5); }
+.directory-kpis > div { padding: var(--space-4) var(--space-5); display: flex; flex-direction: column; gap: var(--space-1); }
+.directory-kpis > div > span:not(.kpi-label) { color: var(--text-secondary); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.directory-kpis > div > strong:not(.kpi-value) { font-size: var(--text-3xl); line-height: 1; letter-spacing: -0.03em; font-weight: 700; color: var(--text-primary); }
+.directory-kpis:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 520px) { .directory-kpis:has(> :nth-child(3):last-child) { grid-template-columns: 1fr; } }
+.warden-stats, .dash-stats { margin-bottom: var(--space-4); }
+
+/* rows, quick actions, notices on the dashboards */
+.dash-complaint-row:hover { background: var(--surface-secondary); }
+.dash-complaint-icon { background: var(--surface-secondary); border-color: var(--border); }
+.dash-action { background: var(--surface-secondary); }
+.dash-action:hover { box-shadow: var(--shadow-xs); }
+.dash-ann-dot--urgent { background: var(--danger); } .dash-ann-dot--important { background: var(--warning); } .dash-ann-dot--normal { background: var(--success); }
+
+/* ── Filters, search, toolbars ───────────────────────────────────── */
+.filter-row { border-bottom: 0; padding-bottom: var(--space-2); margin-bottom: var(--space-2); flex-wrap: wrap; overflow: visible; }
+.filter { background: var(--surface); padding: 7px 14px; font-size: var(--text-sm); }
+.filter span { background: var(--surface-tertiary); border-radius: var(--radius-full); padding: 0 7px; font-weight: 700; color: var(--text-secondary); }
+.filter.active { background: var(--text-primary); border-color: var(--text-primary); color: var(--text-inverse); }
+.filter.active span { background: rgba(255,255,255,.2); color: inherit; }
+[data-theme="dark"] .filter.active span { background: rgba(0,0,0,.15); }
+.search-box input, .toolbar-select, .form-select, .form-input { background: var(--surface); }
+.toolbar-select { border-radius: var(--radius-full); }
+.directory-toolbar { background: var(--surface-secondary); }
+.directory-card { overflow: hidden; }
+.directory-card .table-wrap { margin: 0; }
+
+/* ── Student complaint + announcement lists: one card per item ───── */
+.complaint-list, .announcement-list { border-top: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.student-complaint, .announcement {
+  padding: var(--space-4) var(--space-5); background: var(--surface); border: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  border-radius: var(--radius-xl); box-shadow: var(--shadow-xs);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+.student-complaint:last-child, .announcement:last-child { border-bottom: 1px solid var(--border); }
+.student-complaint { grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; }
+.student-complaint:hover, .announcement:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+.complaint-symbol { width: 48px; height: 48px; border-radius: var(--radius-lg); font-family: var(--font-sans); font-size: var(--text-xs); text-transform: uppercase; background: var(--surface-tertiary); color: var(--text-secondary); }
+.complaint-symbol.accent { color: var(--accent); background: var(--accent-light); }
+.complaint-symbol.warning { color: var(--warning); background: var(--warning-light); }
+.complaint-symbol.success { color: var(--success); background: var(--success-light); }
+.student-complaint .button-ghost { border: 1px solid var(--border); background: var(--surface-secondary); }
+.student-complaint .status { grid-column: auto; }
+@media (max-width: 639px) { .student-complaint { grid-template-columns: 44px minmax(0, 1fr); } .student-complaint .button-ghost { display: none; } }
+.announcement { grid-template-columns: 70px minmax(0, 1fr) 24px; }
+.announcement h3 { font-family: var(--font-serif); font-size: var(--text-lg); }
+@media (max-width: 560px) { .announcement { grid-template-columns: minmax(0, 1fr) 16px; } .announcement-date { grid-column: 1 / -1; } }
+
+/* ── Warden: complaint queue ─────────────────────────────────────── */
+.warden-grid:has(> .warden-main:only-child) { grid-template-columns: minmax(0, 1fr); }
+.warden-complaint { padding: var(--space-4) 0; align-items: center; }
+.warden-title { gap: var(--space-3); }
+.warden-title .status, .complaint-title-row .status { grid-column: auto; margin-left: auto; flex-shrink: 0; }
+.warden-title h3 { flex: 1 1 auto; min-width: 0; }
+@media (min-width: 640px) { .warden-complaint { grid-template-columns: 44px minmax(0, 1fr) 110px; } }
+.severity { border-radius: var(--radius-md); }
+
+/* ── Warden: announcements page layout (these classes had no CSS) ── */
+.announcement-layout { display: grid; gap: var(--space-4); margin-bottom: var(--space-6); align-items: start; }
+@media (min-width: 900px) { .announcement-layout { grid-template-columns: minmax(0, 1.5fr) minmax(280px, .8fr); } }
+.announcement-history { margin-top: var(--space-2); }
+.section-heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4); }
+.section-heading h2 { font-family: var(--font-serif); font-size: var(--text-2xl); font-weight: 700; margin-top: 2px; }
+.section-heading .card-kicker { color: var(--accent); }
+.section-heading .filter-row { margin: 0; padding: 0; }
+.preview-card { background: color-mix(in srgb, var(--surface) 94%, transparent); color: var(--text-primary); border-color: var(--border); }
+.notification-preview { background: var(--surface-secondary); border: 1px solid var(--border-subtle); }
+.history-list { border-radius: var(--radius-xl); box-shadow: var(--shadow-xs); }
+.history-list article { grid-template-columns: 8px minmax(0, 1fr) auto; }
+.job-form-grid { padding-inline: 0; }
+
+/* ── Detail pages ────────────────────────────────────────────────── */
+.details-grid, .review-grid { align-items: start; }
+.details-sidebar { display: grid; gap: var(--space-4); min-width: 0; }
+.review-card-heading { padding-bottom: var(--space-3); }
+
+/* ── Profile / forms ─────────────────────────────────────────────── */
+.form-intro { margin-bottom: var(--space-6); }
+.profile-form { display: grid; gap: var(--space-4); }
+
+@media (prefers-reduced-motion: reduce) { .student-complaint, .announcement { transition: none; } }
+
+/* ── Follow-up fixes after visual check ──────────────────────────── */
+.dashboard-main, .student-layout { display: grid; gap: var(--space-4); min-width: 0; }
+.student-layout { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1024px) { .app-nav { max-width: 1136px; } }
+
+/* directory/table cards: toolbar and table sit inside the card with even padding */
+.directory-card { padding: var(--space-4); }
+.directory-card .directory-toolbar { margin-bottom: var(--space-3); }
+.directory-card .table-wrap, .directory-card > .student-table { border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; }
+.directory-card .table-wrap { overflow-x: auto; }
+
+/* list cards sit inside the card with proper padding (they used to touch the card edges) */
+.dash-card > .announcement-list, .dash-card > .complaint-list { padding: var(--space-4) var(--space-5) var(--space-5); }
+.dashboard-card > .complaint-list { padding-top: var(--space-1); }
