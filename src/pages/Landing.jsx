@@ -48,7 +48,7 @@ export default function Landing() {
             </ul>
             <dl className="lp-stats in-6">
               <div className="lp-stat"><dt><CountUp to={7} /></dt><dd>Issue Categories</dd></div>
-              <div className="lp-stat"><dt><CountUp to={3} /></dt><dd>Connected Roles</dd></div>
+              <div className="lp-stat"><dt><CountUp to={2} /></dt><dd>Connected Roles</dd></div>
               <div className="lp-stat"><dt>24/7</dt><dd>Complaint Visibility</dd></div>
             </dl>
           </div>
